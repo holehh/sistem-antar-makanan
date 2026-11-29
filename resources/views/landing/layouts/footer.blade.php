@@ -6,7 +6,7 @@
                     <div class="single-footer-widget pt-0 pb-0">
                         <div class="widget-head">
                             <a href="index.html">
-                                <img src="assets/img/logo/logo-white.png" alt="logo-img">
+                                <img src="landing/img/logo/logo-white.png" alt="logo-img">
                             </a>
                         </div>
                         <div class="footer-content">
