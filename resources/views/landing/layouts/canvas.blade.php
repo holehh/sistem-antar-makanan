@@ -5,7 +5,7 @@
                 <div class="offcanvas__top mb-4 d-flex justify-content-between align-items-center">
                     <div class="offcanvas__logo">
                         <a href="index.html">
-                            <img src="assets/img/logo/logo-white.png" alt="logo-img">
+                            <img src="{{ asset('landing/img/logo/logo-white.png') }}" alt="logo-img">
                         </a>
                     </div>
                     <div class="offcanvas__close">
@@ -19,7 +19,7 @@
                     <div class="mb-4 d-xl-block d-none">
                         <h4 class="mb-2">Demo</h4>
                         <a href="index.html" class="w-75 d-center">
-                            <img src="assets/img/hero/home1.jpg" alt="img" class="w-100">
+                            <img src="{{ asset('landing/img/hero/home1.jpg') }}" alt="img" class="w-100">
                         </a>
                     </div>
                     <h4>Contact Info</h4>
