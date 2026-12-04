@@ -2079,7 +2079,7 @@ table .quantity-wrapper button {
 }
 
 .footer-widget-wrapper {
-  padding: 100px 0 80px;
+  padding: 50px 0 10px;
 }
 .footer-widget-wrapper .single-footer-widget .widget-head {
   margin-bottom: 28px;
@@ -2326,6 +2326,7 @@ table .quantity-wrapper button {
   width: 100%;
   display: block;
 }
+
 .menu-style-offcanvas .has-toggle .submenu li,
 .menu-style-offcanvas .has-toggle .submenu a {
   font-size: 18px;
@@ -2730,7 +2731,7 @@ table .quantity-wrapper button {
   }
 }
 .header-1 .header-logo {
-  width: 165px;
+  width: 100px;
   display: block;
 }
 .header-1 .header-logo img {
@@ -3329,12 +3330,12 @@ table .quantity-wrapper button {
 }
 .price-range-wrapper .price-text label {
   color: #1b1f2a;
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 500;
 }
 .price-range-wrapper .price-text input {
   color: #1b1f2a;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 500;
 }
 .price-range-wrapper .slider {
@@ -6485,3 +6486,25 @@ input.main-search-input::placeholder {
     padding: 24px;
   }
 }/*# sourceMappingURL=main.css.map */
+
+
+/* Tambahan */
+
+/* Mengatur lebar dropdown urutkan menu */
+.shop-filter-inner .nice-select {
+    min-width: 220px;
+    padding-left: 15px;
+    padding-right: 30px;
+}
+
+/* Mengatur jarak tulisan pilihan */
+.shop-filter-inner .nice-select .option {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Mengatur lebar daftar pilihan */
+.shop-filter-inner .nice-select .list {
+    min-width: 220px;
+    width: 100%;
+}

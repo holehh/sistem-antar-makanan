@@ -9,10 +9,9 @@ class MenuController extends Controller
     // Halaman daftar menu
     public function index()
     {
-        return view('landing.menu');
+        return view('landing.semua-menu');
     }
 
-    // Halaman detail menu
     public function show()
     {
         return view('landing.menudetail');

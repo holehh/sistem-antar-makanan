@@ -3,7 +3,7 @@
 @section('content')
  <!-- Hero section start -->
     <section class="breadcrumb-section position-relative fix bg-cover"
-        style="background-image: url(assets/img/hero/breadcrumb-banner.jpg);">
+        style="background-image: url('{{ asset('landing/img/hero/breadcrumb-banner.jpg') }}');">
         <div class="container">
             <div class="breadcrumb-content">
                 <h2 class="white-clr fw-semibold text-center heading-font mb-2">
