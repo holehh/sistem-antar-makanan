@@ -5,30 +5,13 @@
         style="background-image: url('{{ asset('landing/img/home-1/element/hero-bg1.jpg') }}');">
         <div class="container">
             <div class="hero-content1 z-1 text-center" style="padding-top: 80px !important;">
-                <p class="fs-20 mb-lg-3 mb-2 text-white heading-font-bhalo wow fadeInUp" data-wow-delay="0.5s">Sajian Istimewa untuk Anda</p>
-                <h2 class="mb-sm-4 mb-3 text-white heading-font-bhalo wow fadeInUp" data-wow-delay="0.7s">Pizza Lezat, Antar Cepat!</h2>
-                <div class="search-adjust1 bg-white rounded-pill d-flex align-items-center justify-content-between gap-2 max-w-750 mx-auto p-2 mb-md-5 mb-4 wow fadeInUp"
-                    data-wow-delay="0.8s">
-                    <form action="#" class="gap-2 d-flex align-items-center bg-white rounded-pill ps-4">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <input class="fs-14 w-100 py-2 px-2 border-0" type="text" placeholder="Masukkan alamat">
-                    </form>
-                    <div class="d-flex align-items-center gap-xl-4 gap-3">
-                        <div class="d-flex align-content-center gap-2 text-title fw-medium cursor-pointer">
-                            <i class="fa-solid fa-location-crosshairs"></i> <span
-                                class="d-sm-block fs-16 d-none fs-16 fw-medium text-title">Gunakan Lokasi Saya</span>
-                        </div>
-                        <button type="submit"
-                            class="theme-btn py-2 px-3 fw-500 text-capitalize d-center gap-2 rounded-pill">
-                            <i class="fa-solid fa-magnifying-glass fs-14"></i> <span
-                                class="d-sm-block text-capitalize d-none fs-16 fw-semibold text-white">Cari</span>
-                        </button>
-                    </div>
-                </div>
+                <p class="fs-20 mb-lg-3 mb-2 text-white heading-font-bhalo wow fadeInUp" data-wow-delay="0.5s">Sajian
+                    Istimewa untuk Anda</p>
+                <h2 class="mb-sm-4 mb-3 text-white heading-font-bhalo wow fadeInUp" data-wow-delay="0.7s">Pizza Lezat, Antar
+                    Cepat!</h2>
                 <div
                     class="hero-menu-wrap flex-wrap max-w-750 mx-auto d-flex justify-content-md-between justify-content-center gap-3 pt-3">
-                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
-                        data-wow-delay="0.8s">
+                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="0.8s">
                         <a href="restaurant-list.html"
                             class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
                             <img width="60" height="60" src="{{ asset('landing/img/home-1/menu-l4.png') }}" alt="icon"
@@ -36,8 +19,7 @@
                         </a>
                         <h6 class="text-white pt-1"><a href="restaurant-list.html" class="text-white">Pizza</a></h6>
                     </div>
-                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
-                        data-wow-delay="0.6s">
+                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="0.6s">
                         <a href="restaurant-list.html"
                             class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
                             <img width="60" height="60" src="{{ asset('landing/img/home-1/menu-pasta.png') }}" alt="icon"
@@ -45,8 +27,7 @@
                         </a>
                         <h6 class="text-white pt-1"><a href="restaurant-list.html" class="text-white">Pasta</a></h6>
                     </div>
-                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
-                        data-wow-delay="0.7s">
+                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="0.7s">
                         <a href="restaurant-list.html"
                             class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
                             <img width="60" height="60" src="{{ asset('landing/img/home-1/menu-drink.png') }}" alt="icon"
@@ -54,8 +35,7 @@
                         </a>
                         <h6 class="text-white pt-1"><a href="restaurant-list.html" class="text-white">Minuman</a></h6>
                     </div>
-                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
-                        data-wow-delay="0.8s">
+                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="0.8s">
                         <a href="restaurant-list.html"
                             class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
                             <img width="60" height="60" src="{{ asset('landing/img/home-1/menu-paket.png') }}" alt="icon"
@@ -63,8 +43,7 @@
                         </a>
                         <h6 class="text-white pt-1"><a href="restaurant-list.html" class="text-white">Paket Hemat</a></h6>
                     </div>
-                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
-                        data-wow-delay="0.9s">
+                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="0.9s">
                         <a href="restaurant-list.html"
                             class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
                             <img width="60" height="60" src="{{ asset('landing/img/home-1/menu-camilan.png') }}" alt="icon"
@@ -75,7 +54,8 @@
                 </div>
             </div>
         </div>
-        <img src="{{ asset('landing/img/home-1/home-shape-start.png') }}" alt="img" class="hero1-shape-start position-absolute">
+        <img src="{{ asset('landing/img/home-1/home-shape-start.png') }}" alt="img"
+            class="hero1-shape-start position-absolute">
         <img src="{{ asset('landing/img/home-1/home-shape-end.png') }}" alt="img"
             class="hero1-shape-end position-absolute d-sm-block d-none">
     </section>
@@ -84,57 +64,55 @@
     <section class="offer-section position-relative pt-80 pb-80 fix">
         <div class="container">
             <div class="row g-4">
-                <a href="contact.html" class="col-sm-6 col-lg-4">
-                    <div class="offer-card fix h-100 rounded-20 p-4 bg-cover wow fadeInUp"
-                        style="background-image: url('{{ asset('landing/img/home-1/offer-bg1.jpg') }}');" data-wow-delay="0.7s">
-                        <div class="cont p-2">
-                            <p
-                                class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 text-black fw-semibold mb-3">
-                                DISKON 10% • PIZZA10</p>
-                            <h3 class="text-uppercase lh-1 fs-30 heading-font-bhalo fw-bold mb-2">
-                                Pizza<br>
-                                Pepperoni
-                            </h3>
-                            <img src="{{ asset('landing/img/home-1/offer-burger.png') }}" alt="img"
-                                class="position-absolute bottom-0 end-0 float-bob-y me-3">
-                            <img src="{{ asset('landing/img/home-1/text-price11.png') }}" alt="img">
+
+                @forelse ($promos as $promo)
+
+                    <a href="{{ $promo->link ?: '#' }}" class="col-sm-6 col-lg-4 text-decoration-none">
+
+                        <div class="offer-card fix h-100 rounded-20 wow fadeInUp" style="
+                            background-color: #f8f5f0;
+                            background-image: {{ $promo->background_image
+                            ? "url('" . asset('storage/' . $promo->background_image) . "')"
+                            : 'none' }};
+                            background-size: cover;
+                            background-position: center;
+                            background-repeat: no-repeat;
+                            overflow: hidden;
+                            min-height: 230px;
+                            position: relative;
+                            " data-wow-delay="{{ 0.3 + ($loop->index * 0.2) }}s">
+
+                            {{-- Gambar Promo --}}
+                            @if ($promo->decoration_image)
+                                <img src="{{ asset('storage/' . $promo->decoration_image) }}" alt="Promo {{ $promo->code }}"
+                                    loading="lazy" style="
+                                    width: 100%;
+                                    height: 230px;
+                                    object-fit: contain;
+                                    object-position: center;
+                                    display: block;
+                                    padding: 40px 10px 10px;">
+                            @endif
+
                         </div>
+
+                    </a>
+
+                @empty
+
+                    <div class="col-12 text-center py-5">
+                        <h4>Belum Ada Promo</h4>
+                        <p class="text-muted">
+                            Nantikan berbagai promo menarik dari Piece-za!
+                        </p>
                     </div>
-                </a>
-                <a href="contact.html" class="col-sm-6 col-lg-4">
-                    <div class="offer-card fix text-center h-100 rounded-20 p-4 bg-cover wow fadeInUp"
-                        style="background-image: url('{{ asset('landing/img/home-1/offer-bg2.jpg') }}');" data-wow-delay="0.9s">
-                        <div class="cont p-2">
-                            <p
-                                class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 text-black fw-semibold mb-3">
-                                DISKON 12%: PASTA12</p>
-                            <h3 class="text-uppercase lh-1 fs-30 heading-font-bhalo fw-bold mb-2">
-                                Creamy Pasta
-                            </h3>
-                            <img src="{{ asset('landing/img/home-1/text-price15.png') }}" alt="img">
-                        </div>
-                    </div>
-                </a>
-                <a href="contact.html" class="col-sm-12 col-md-6 col-lg-4">
-                    <div class="offer-card z-1 fix h-100 position-relative rounded-20 p-4 bg-cover wow fadeInUp"
-                        style="background-image: url('{{ asset('landing/img/home-1/offer-bg3.png') }}');" data-wow-delay="1s">
-                        <div class="cont p-2">
-                            <p
-                                class="theme2-bg fs-15 d-inline-block text-center rounded-pill py-1 px-3 text-black fw-semibold mb-3">
-                                DISKON 15%: PAKET15</p>
-                            <h3 class="text-uppercase lh-1 fs-30 heading-font-bhalo fw-bold mb-2">
-                                Paket <br>
-                                Hemat!
-                            </h3>
-                            <img src="{{ asset('landing/img/home-1/text-price12.png') }}" alt="img">
-                        </div>
-                        <img src="{{ asset('landing/img/home-1/offer-pizza.png') }}" alt="img"
-                            class="ani-circle position-absolute cir36">
-                    </div>
-                </a>
+
+                @endforelse
+
             </div>
         </div>
     </section>
+
 
     <!-- Popular Section start -->
     <section class="popular-section position-relative pt-40 pb-80 fix">
@@ -144,129 +122,85 @@
                     <div class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-30 pb-xl-2 pb-2">
                         <div class="section-title-style1">
                             <div class="d-flex flex-column gap-2">
-                                <h3 class="wow fadeInUp white-clr text-black fs-30 lh-1 fw-semibold"
-                                    data-wow-delay=".3s">
+                                <h3 class="wow fadeInUp white-clr text-black fs-30 lh-1 fw-semibold" data-wow-delay=".3s">
                                     Menu Favorit Pelanggan
                                 </h3>
                                 <span class="w-32px section-badge1 style5"></span>
                             </div>
                         </div>
-                        <a href="restaurant-list.html" class="theme-btn btn-outline-blak heading-font">
+                        <a href="{{ route('semua-menu') }}" class="theme-btn btn-outline-blak heading-font">
                             Lihat Semua Menu <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
+
                     <div class="row g-3">
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="single-food-menu.html"
-                                            class="link-effect">Pizza Pepperoni</a></h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Pizza dengan topping pepperoni, saus tomat...</p>
-                                    <h6 class="theme3-clr fs-16 fw-bold">Rp45.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/img/home-1/popular-items1.jpg') }}" alt="img"
-                                        class="rounded-2">
-                                    <a href="single-food-menu.html"
-                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="single-food-menu.html"
-                                            class="link-effect">Pizza Keju</a></h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Pizza dengan lelehan keju mozzarella yang gurih...</p>
-                                    <h6 class="theme3-clr fs-16 fw-bold">Rp40.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/img/home-1/popular-items2.jpg') }}" alt="img"
-                                        class="rounded-2">
-                                    <a href="single-food-menu.html"
-                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="single-food-menu.html" class="link-effect"></a>Pizza Meat Lovers</h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Pizza dengan aneka topping daging yang melimpah.</p>
-                                    <h6 class="theme3-clr fs-16 fw-bold">Rp55.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/img/home-1/popular-items3.jpg') }}" alt="img"
-                                        class="rounded-2">
-                                    <a href="single-food-menu.html"
-                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
+
+                        @forelse ($menus as $menu)
+
+                            <div class="col-lg-6 col-md-6 wow fadeInUp"
+                                data-wow-delay="{{ 0.3 + ($loop->index * 0.1) }}s">
+
+                                <div class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
+
+                                    <div class="cont">
+                                        <h6 class="mb-lg-1 mb-1">
+                                            <a href="{{ route('menu.detail', $menu->id) }}" class="link-effect">
+                                                {{ $menu->nama_menu }}
+                                            </a>
+                                        </h6>
+
+                                        <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">
+                                            {{ \Illuminate\Support\Str::limit($menu->deskripsi, 65) }}
+                                        </p>
+
+                                        <h6 class="theme3-clr fs-16 fw-bold">
+                                            Rp{{ number_format($menu->harga, 0, ',', '.') }}
+                                        </h6>
+                                    </div>
+
+                                    <div class="thumb rounded-2 position-relative w-90px h-90px">
+
+                                        @if ($menu->gambar)
+                                            <img
+                                                width="90"
+                                                height="90"
+                                                src="{{ asset('storage/' . $menu->gambar) }}"
+                                                alt="{{ $menu->nama_menu }}"
+                                                class="rounded-2"
+                                                style="object-fit: cover;">
+                                        @else
+                                            <img
+                                                width="90"
+                                                height="90"
+                                                src="{{ asset('landing/img/home-1/popular-items1.jpg') }}"
+                                                alt="{{ $menu->nama_menu }}"
+                                                class="rounded-2"
+                                                style="object-fit: cover;">
+                                        @endif
+
+                                        <a href="{{ route('menu.detail', $menu->id) }}"
+                                            class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </a>
+
+                                    </div>
+
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="single-food-menu.html" class="link-effect">Pasta Carbonara</a></h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Pasta dengan saus krim yang lembut dan gurih.</p>
-                                    <h6 class="theme3-clr fs-16 fw-bold">Rp30.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/img/home-1/popular-items4.jpg') }}" alt="img"
-                                        class="rounded-2">
-                                    <a href="single-food-menu.html"
-                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
-                                </div>
+
+                        @empty
+
+                            <div class="col-12 text-center py-5">
+                                <h5>Belum Ada Menu</h5>
+                                <p class="text-muted">
+                                    Menu makanan akan segera tersedia.
+                                </p>
                             </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="single-food-menu.html" class="link-effect">Paket Pizza Hemat</a></h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Kombinasi pizza, camilan, dan minuman dalam...</p>
-                                    <h6 class="theme3-clr fs-16 fw-bold">Rp60.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/img/home-1/popular-items5.jpg') }}" alt="img"
-                                        class="rounded-2">
-                                    <a href="single-food-menu.html"
-                                        class="w-28px h-28px z-1 card-effect position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.8s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="single-food-menu.html" class="link-effect">Kentang Goreng</a></h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Kentang goreng renyah dengan taburan bumbu...</p>
-                                    <h6 class="theme3-clr fs-16 fw-bold">Rp18.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/img/home-1/popular-items6.jpg') }}" alt="img"
-                                        class="rounded-2">
-                                    <a href="single-food-menu.html"
-                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+
+                        @endforelse
+
                     </div>
+
                 </div>
                 <div class="col-xl-4 col-lg-4">
                     <div class="popular-thumb-most position-relative rounded-20 overflow-hidden h-100 wow fadeInUp"
@@ -289,7 +223,8 @@
                     data-wow-delay=".3s">
                     Bagaimana Cara Memesan?
                 </h3>
-                <p class="fs-16 wow fadeInUp" data-wow-delay="0.4s">Pesan pizza favoritmu dengan mudah melalui beberapa langkah sederhana berikut.</p>
+                <p class="fs-16 wow fadeInUp" data-wow-delay="0.4s">Pesan pizza favoritmu dengan mudah melalui beberapa
+                    langkah sederhana berikut.</p>
             </div>
             <div class="row g-4">
                 <div class="col-sm-6 col-lg-4 wow fadeInUp" data-wow-delay="0.4s">
@@ -297,8 +232,10 @@
                         <div class="icons smooth rounded-circle w-80px h-80px d-center theme2-bg mb-sm-4 mb-3">
                             <img src="{{ asset('landing/img/icons/order-icon1.png') }}" alt="img" class="icon">
                         </div>
-                        <h4 class="mb-xl-2 mb-2"><a href="restaurant-list.html" class="link-effect">Pilih Menu Favorit</a></h4>
-                        <p class="fs-16">Pilih pizza, pasta, minuman, atau camilan sesuai selera dari berbagai pilihan menu yang tersedia.</p>
+                        <h4 class="mb-xl-2 mb-2"><a href="restaurant-list.html" class="link-effect">Pilih Menu Favorit</a>
+                        </h4>
+                        <p class="fs-16">Pilih pizza, pasta, minuman, atau camilan sesuai selera dari berbagai pilihan menu
+                            yang tersedia.</p>
                         <div
                             class="py-2 px-3 step-badge smooth fs-16 fw-semibold theme-clr rounded-start-pill position-absolute end-0 top-0 mt-lg-5 mt-md-4 mt-3">
                             Langkah 01
@@ -312,7 +249,8 @@
                         </div>
                         <h4 class="mb-xl-2 mb-2"><a href="restaurant-list.html" class="link-effect">Buat Pesanan</a>
                         </h4>
-                        <p class="fs-16">Tambahkan menu ke keranjang, tentukan jumlah pesanan, isi alamat pengantaran, dan selesaikan pembayaran.</p>
+                        <p class="fs-16">Tambahkan menu ke keranjang, tentukan jumlah pesanan, isi alamat pengantaran, dan
+                            selesaikan pembayaran.</p>
                         <div
                             class="py-2 px-3 step-badge smooth fs-16 fw-semibold theme-clr rounded-start-pill position-absolute end-0 top-0 mt-lg-5 mt-md-4 mt-3">
                             Langkah 02
@@ -325,7 +263,8 @@
                             <img src="{{ asset('landing/img/icons/order-icon3.png') }}" alt="img" class="icon">
                         </div>
                         <h4 class="mb-xl-2 mb-2"><a href="restaurant-list.html" class="link-effect">Pesanan Diantar</a></h4>
-                        <p class="fs-16">Pesanan akan disiapkan dan diantar oleh kurir ke alamat tujuan. Pantau status pengiriman hingga pesanan tiba.</p>
+                        <p class="fs-16">Pesanan akan disiapkan dan diantar oleh kurir ke alamat tujuan. Pantau status
+                            pengiriman hingga pesanan tiba.</p>
                         <div
                             class="py-2 px-3 step-badge smooth fs-16 fw-semibold theme-clr rounded-start-pill position-absolute end-0 top-0 mt-lg-5 mt-md-4 mt-3">
                             Langkah 03
@@ -334,8 +273,8 @@
                 </div>
             </div>
         </div>
-        <img src="{{ asset('landing/img/home-1/order-ele1.png') }}" alt="img" class="position-absolute z-n1 d-sm-block d-none"
-            style="bottom: -20px; right: -50px;">
+        <img src="{{ asset('landing/img/home-1/order-ele1.png') }}" alt="img"
+            class="position-absolute z-n1 d-sm-block d-none" style="bottom: -20px; right: -50px;">
     </div>
 
 
@@ -345,7 +284,8 @@
         <div class="container position-relative py-lg-5">
             <div class="row g-4 align-items-center justify-content-between py-5">
                 <div class="col-lg-5 col-md-6">
-                    <h3 class="text-dark mb-lg-3 mb-2 fw-semibold wow fadeInUp" data-wow-delay="0.3s">Pesan Pizza Lebih Mudah
+                    <h3 class="text-dark mb-lg-3 mb-2 fw-semibold wow fadeInUp" data-wow-delay="0.3s">Pesan Pizza Lebih
+                        Mudah
                     </h3>
                     <h2 class="text-dark mb-30 fw-light wow fadeInUp" data-wow-delay="0.5s">
                         Nikmati <strong class="fw-bold">Diskon 20% </strong> untuk Pesanan Pertamamu!
@@ -383,7 +323,8 @@
                                     <div
                                         class="testimonial-items style1 d-flex flex-md-nowrap flex-wrap align-items-center position-relative">
                                         <div class="testimonial-thumb rounded-20 position-relative">
-                                            <img src="{{ asset('landing/img/client-admin1.jpg') }}" alt="img" class="rounded-20">
+                                            <img src="{{ asset('landing/img/client-admin1.jpg') }}" alt="img"
+                                                class="rounded-20">
                                         </div>
                                         <div class="content">
                                             <div class="d-flex gap-1 mb-2">
@@ -395,10 +336,11 @@
                                             </div>
                                             <h3 class="text-black mb-2 fw-semibold">Pizza Enak, Topping Melimpah!
                                             </h3>
-                                            <p class="mb-lg-3 mb-2 fs-16 max-w-480">“ Rasa pizzanya enak banget, kejunya melimpah dan topping-nya juga banyak. Pasti bakal pesan lagi! ”</p>
+                                            <p class="mb-lg-3 mb-2 fs-16 max-w-480">“ Rasa pizzanya enak banget, kejunya
+                                                melimpah dan topping-nya juga banyak. Pasti bakal pesan lagi! ”</p>
                                             <div class=" gap-3 d-flex align-items-center">
-                                                <img width="50" height="50" src="{{ asset('landing/img/admin1.jpg') }}" alt="img"
-                                                    class="rounded-circle">
+                                                <img width="50" height="50" src="{{ asset('landing/img/admin1.jpg') }}"
+                                                    alt="img" class="rounded-circle">
                                                 <div class="">
                                                     <h6 class="mb-0 fw-bold black-clr">
                                                         Andi Pratama
@@ -414,7 +356,8 @@
                                     <div
                                         class="testimonial-items style1 d-flex flex-md-nowrap flex-wrap align-items-center position-relative">
                                         <div class="testimonial-thumb rounded-20 position-relative">
-                                            <img src="{{ asset('landing/img/client-admin1.jpg') }}" alt="img" class="rounded-20">
+                                            <img src="{{ asset('landing/img/client-admin1.jpg') }}" alt="img"
+                                                class="rounded-20">
                                         </div>
                                         <div class="content">
                                             <div class="d-flex gap-1 mb-2">
@@ -426,10 +369,11 @@
                                             </div>
                                             <h3 class="text-black mb-2 fw-semibold">Pesanan Cepat Sampai!
                                             </h3>
-                                            <p class="mb-lg-3 mb-2 fs-16 max-w-480">“ Proses pemesanannya mudah dan pengantarannya juga cepat. Sangat memuaskan! ”</p>
+                                            <p class="mb-lg-3 mb-2 fs-16 max-w-480">“ Proses pemesanannya mudah dan
+                                                pengantarannya juga cepat. Sangat memuaskan! ”</p>
                                             <div class=" gap-3 d-flex align-items-center">
-                                                <img width="50" height="50" src="{{ asset('landing/img/admin1.jpg') }}" alt="img"
-                                                    class="rounded-circle">
+                                                <img width="50" height="50" src="{{ asset('landing/img/admin1.jpg') }}"
+                                                    alt="img" class="rounded-circle">
                                                 <div class="">
                                                     <h6 class="mb-0 fw-bold black-clr">
                                                         Siti Rahmawati
@@ -445,7 +389,8 @@
                                     <div
                                         class="testimonial-items style1 d-flex flex-md-nowrap flex-wrap align-items-center position-relative">
                                         <div class="testimonial-thumb rounded-20 position-relative">
-                                            <img src="{{ asset('landing/img/client-admin1.jpg') }}" alt="img" class="rounded-20">
+                                            <img src="{{ asset('landing/img/client-admin1.jpg') }}" alt="img"
+                                                class="rounded-20">
                                         </div>
                                         <div class="content">
                                             <div class="d-flex gap-1 mb-2">
@@ -457,10 +402,11 @@
                                             </div>
                                             <h3 class="text-black mb-2 fw-semibold">Pemesanan Mudah dan Praktis!
                                             </h3>
-                                            <p class="mb-lg-3 mb-2 fs-16 max-w-480">“ Pilihan menunya beragam, harganya terjangkau, dan proses pemesanannya sangat praktis melalui website. ”</p>
+                                            <p class="mb-lg-3 mb-2 fs-16 max-w-480">“ Pilihan menunya beragam, harganya
+                                                terjangkau, dan proses pemesanannya sangat praktis melalui website. ”</p>
                                             <div class=" gap-3 d-flex align-items-center">
-                                                <img width="50" height="50" src="{{ asset('landing/img/admin1.jpg') }}" alt="img"
-                                                    class="rounded-circle">
+                                                <img width="50" height="50" src="{{ asset('landing/img/admin1.jpg') }}"
+                                                    alt="img" class="rounded-circle">
                                                 <div class="">
                                                     <h6 class="mb-0 fw-bold black-clr">
                                                         Rizki Maulana
@@ -503,7 +449,8 @@
                     <div class="row g-4 align-items-center">
                         <div class="col-md-6">
                             <div class="thumb w-100 rounded-4">
-                                <img src="{{ asset('landing/img/inner/t-details-1.jpg') }}" alt="img" class="w-100 rounded-4">
+                                <img src="{{ asset('landing/img/inner/t-details-1.jpg') }}" alt="img"
+                                    class="w-100 rounded-4">
                             </div>
                         </div>
                         <div class="col-md-6">

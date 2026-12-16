@@ -2,18 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Menu;
 
 class MenuController extends Controller
 {
     // Halaman daftar menu
     public function index()
     {
-        return view('landing.semua-menu');
+        $menus = Menu::latest()->get();
+
+        return view('landing.semua-menu', compact('menus'));
     }
 
-    public function show()
+    // Halaman detail menu
+    public function show($id)
     {
-        return view('landing.menudetail');
+        $menu = Menu::findOrFail($id);
+
+        return view('landing.menudetail', compact('menu'));
     }
 }

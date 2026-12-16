@@ -32681,3 +32681,38 @@ html[dir="rtl"] [direction="rtl"][data-sidebar-style="compact"]:not([data-layout
       color: #fff; }
 
 /*# sourceMappingURL=style.css.map */
+
+/* ==========================================
+   FIX SCROLL HALAMAN ADMIN
+========================================== */
+
+/* Wrapper utama */
+#main-wrapper {
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+}
+
+/* Area konten */
+.content-body {
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+}
+
+/* Container halaman */
+.content-body .container-fluid {
+    height: auto;
+    overflow: visible;
+}
+
+/* Baris dan kolom */
+.content-body .row {
+    overflow: visible;
+}
+
+/* Card */
+.content-body .card {
+    height: auto;
+    overflow: visible;
+}

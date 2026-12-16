@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Menu;
+use Illuminate\Support\Facades\Storage;
 
 class AdminProductListController extends Controller
 {
@@ -63,8 +64,6 @@ class AdminProductListController extends Controller
     // Memperbarui data menu
     public function update(Request $request, $id)
     {
-        $menu = Menu::findOrFail($id);
-
         $request->validate([
             'nama_menu' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
@@ -73,20 +72,35 @@ class AdminProductListController extends Controller
             'kategori' => 'required|string|max:255',
         ]);
 
-        $data = [
-            'nama_menu' => $request->nama_menu,
-            'deskripsi' => $request->deskripsi,
-            'harga' => $request->harga,
-            'kategori' => $request->kategori,
-        ];
+        $menu = Menu::findOrFail($id);
 
-        // Upload gambar baru jika dipilih
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')
-                ->store('menu', 'public');
-        }
 
-        $menu->update($data);
+            if ($menu->gambar) {
+                Storage::disk('public')->delete($menu->gambar);
+            }
+
+            $gambar = $request->file('gambar');
+            $gambar->store('menu', 'public');
+
+            $menu->update([
+                'gambar' => $gambar->hashName(),
+                'nama_menu' => $request->nama_menu,
+                'deskripsi' => $request->deskripsi,
+                'harga' => $request->harga,
+                'kategori' => $request->kategori,
+            ]);
+
+        } else {
+
+            $menu->update([
+                'nama_menu' => $request->nama_menu,
+                'deskripsi' => $request->deskripsi,
+                'harga' => $request->harga,
+                'kategori' => $request->kategori,
+            ]);
+
+        }
 
         return redirect()
             ->route('admin.menu.index')
@@ -96,6 +110,11 @@ class AdminProductListController extends Controller
     public function destroy($id)
     {
         $menu = Menu::findOrFail($id);
+
+        // Hapus file gambar
+        if ($menu->gambar && Storage::disk('public')->exists($menu->gambar)) {
+            Storage::disk('public')->delete($menu->gambar);
+        }
 
         $menu->delete();
 

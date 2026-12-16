@@ -39,8 +39,26 @@
 
                                 <div class="mb-3">
                                     <label class="form-label">Kategori Menu</label>
-                                    <input type="text" name="kategori" class="form-control" value="{{ old('kategori') }}"
-                                        required>
+                                    <select name="kategori" class="form-control" required>
+                                        <option value="">-- Pilih Kategori --</option>
+
+                                        <option value="Pizza" {{ old('kategori') == 'Pizza' ? 'selected' : '' }}>
+                                            Pizza
+                                        </option>
+
+                                        <option value="Pasta" {{ old('kategori') == 'Pasta' ? 'selected' : '' }}>
+                                            Pasta
+                                        </option>
+
+                                        <option value="Minuman" {{ old('kategori') == 'Minuman' ? 'selected' : '' }}>
+                                            Minuman
+                                        </option>
+
+                                        <option value="Paket" {{ old('kategori') == 'Paket' ? 'selected' : '' }}>
+                                            Paket
+                                        </option>
+                                    </select>
+
                                     @error('kategori')
                                         <small class="text-danger">{{ $message }}</small>
                                     @enderror

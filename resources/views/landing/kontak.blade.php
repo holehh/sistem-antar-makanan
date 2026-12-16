@@ -24,7 +24,8 @@
                 </ul>
             </div>
         </div>
-        <img src="{{ asset('landing/img/home-1/home-shape-start.png') }}" alt="img" class="bread-shape-start position-absolute">
+        <img src="{{ asset('landing/img/home-1/home-shape-start.png') }}" alt="img"
+            class="bread-shape-start position-absolute">
         <img src="{{ asset('landing/img/home-1/home-shape-end.png') }}" alt="img"
             class="bread-shape-end position-absolute d-sm-block d-none">
     </section>
@@ -41,7 +42,8 @@
                                 Ada yang Ingin Ditanyakan?
                             </h2>
                             <p class="fs-16 wow fadeInUp" data-wow-delay="0.6s">
-                                Punya pertanyaan, saran, atau kendala terkait pesanan? Silakan hubungi kami melalui formulir berikut.
+                                Punya pertanyaan, saran, atau kendala terkait pesanan? Silakan hubungi kami melalui formulir
+                                berikut.
                             </p>
                         </div>
                         <form action="#0" class="billing-form reservation-form p-0">
@@ -94,8 +96,7 @@
                                     class="text-black fs-18 fw-semibold text-decoration-underline d-block mb-1">
                                     Lihat Lokasi
                                 </a>
-                                <a href="javascript:void(0)"
-                                    class="d-flex text-call fs-16 fw-500 align-items-center gap-1">
+                                <a href="javascript:void(0)" class="d-flex text-call fs-16 fw-500 align-items-center gap-1">
                                     <i class="fa-solid fa-phone"></i>0812-3456-7890
                                 </a>
                             </div>
@@ -112,8 +113,7 @@
                                     class="text-black fs-18 fw-semibold text-decoration-underline d-block mb-1">
                                     Lihat Lokasi
                                 </a>
-                                <a href="javascript:void(0)"
-                                    class="d-flex text-call fs-16 fw-500 align-items-center gap-1">
+                                <a href="javascript:void(0)" class="d-flex text-call fs-16 fw-500 align-items-center gap-1">
                                     <i class="fa-solid fa-phone"></i>0812-3456-7890
                                 </a>
                             </div>
@@ -130,8 +130,7 @@
                                     class="text-black fs-18 fw-semibold text-decoration-underline d-block mb-1">
                                     Lihat Lokasi
                                 </a>
-                                <a href="javascript:void(0)"
-                                    class="d-flex text-call fs-16 fw-500 align-items-center gap-1">
+                                <a href="javascript:void(0)" class="d-flex text-call fs-16 fw-500 align-items-center gap-1">
                                     <i class="fa-solid fa-phone"></i>0812-3456-7890
                                 </a>
                             </div>
@@ -146,4 +145,4 @@
             class="position-absolute bottom-0 start-0 float-bob-y pt-5 z-n1 d-sm-block d-none">
     </section>
 
-    @endsection
+@endsection

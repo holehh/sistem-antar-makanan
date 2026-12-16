@@ -108,7 +108,7 @@
                             bersama orang-orang tersayang.
                         </p>
 
-                        <a href="{{ url('/menu') }}" class="theme-btn theme3-btn w-100 theme-border d-center">
+                        <a href="{{ route('semua-menu') }}" class="theme-btn theme3-btn w-100 theme-border d-center">
                             Lihat Menu Kami
                             <i class="fa-solid fa-arrow-right ms-2"></i>
                         </a>

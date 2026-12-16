@@ -1,541 +1,422 @@
 @extends('admin.layouts.app')
+
 @section('content')
     <div class="content-body">
-        <!-- row -->
         <div class="container-fluid">
-            <div class="d-sm-flex mb-lg-4 mb-2">
-                <div class="dropdown mb-2 ms-auto me-3">
-                    <a href="javascript:void(0)" class="btn btn-primary btn-rounded light" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        <i class="las la-bolt scale5 me-1"></i>
-                        All Status
-                        <i class="las la-angle-down ms-3"></i>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-center">
-                        <a class="dropdown-item" href="javascript:void(0);"><span class="text-primary">On
-                                Delivery</span></a>
-                        <a class="dropdown-item" href="javascript:void(0);"><span class="text-primary">New Order</span></a>
-                        <a class="dropdown-item" href="javascript:void(0);"><span class="text-success">Delivery</span></a>
-                    </div>
+
+            {{-- Judul halaman --}}
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                <div>
+                    <h3 class="mb-1">Manajemen Pesanan</h3>
+                    <p class="text-muted mb-0">
+                        Kelola pesanan dan penugasan kurir.
+                    </p>
+                </div>
+            </div>
+
+            {{-- Notifikasi berhasil --}}
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show">
+                    {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+
+            {{-- Notifikasi gagal --}}
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show">
+                    {{ session('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+
+            {{-- Validasi --}}
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            {{-- Tabel pesanan --}}
+            <div class="card">
+                <div class="card-header border-0 pb-0">
+                    <h4 class="card-title">Daftar Pesanan</h4>
                 </div>
 
-                <input class="d-inline-block form-control date-button btn btn-primary light btn-rounded" id="timepicker"
-                    placeholder="Today">
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="table-responsive rounded card-table">
-                        <table class="table border-no order-table mb-4 table-responsive-lg dataTablesCard" id="example5">
-                            <thead class="thead-white">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered align-middle">
+                            <thead class="thead-light">
                                 <tr>
-                                    <th>Order ID</th>
-                                    <th>Date</th>
-                                    <th>Customer Name</th>
-                                    <th>Location</th>
-                                    <th>Amount</th>
-                                    <th>Status Order</th>
-                                    <th></th>
+                                    <th>No.</th>
+                                    <th>Kode Pesanan</th>
+                                    <th>Tanggal</th>
+                                    <th>Pelanggan</th>
+                                    <th>Menu</th>
+                                    <th>Total</th>
+                                    <th>Metode Pembayaran</th>
+                                    <th>Status Pesanan</th>
+                                    <th>Kurir</th>
+                                    <th style="min-width: 220px;">Penugasan</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552375</td>
-                                    <td>26 March 2020, 02:12 AM</td>
-                                    <td>Emilia Johanson</td>
-                                    <td>67 St. John’s Road London</td>
-                                    <td>$251.16</td>
-                                    <td>
-                                        <span class="text-primary">
-                                            <svg class="me-2" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <circle cx="6" cy="6" r="6" fill="#EA7A9A" />
-                                            </svg>On Delivery</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552356</td>
-                                    <td>26 March 2020, 12:42 AM</td>
-                                    <td>Rendy Greenlee</td>
-                                    <td>32 The Green London</td>
-                                    <td>$44.99</td>
-                                    <td>
-                                        <span class="text-primary">New Order</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552388</td>
-                                    <td>26 March 2020, 12:42 AM</td>
-                                    <td>Jessica Wong</td>
-                                    <td>11 Church Road London</td>
-                                    <td>$24.17</td>
-                                    <td>
-                                        <span class="text-primary">
-                                            <svg class="me-2" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <circle cx="6" cy="6" r="6" fill="#EA7A9A" />
-                                            </svg>On Delivery</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552323</td>
-                                    <td>26 March 2020, 12:42 AM</td>
-                                    <td>Veronica</td>
-                                    <td>21 King Street London</td>
-                                    <td>$74.92</td>
-                                    <td>
-                                        <span class="text-primary">New Order</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552322</td>
-                                    <td>26 March 2020, 12:42 AM</td>
-                                    <td>Samantha Bake</td>
-                                    <td>79 The Drive London</td>
-                                    <td>$22.18</td>
-                                    <td>
-                                        <span class="text-primary">
-                                            <svg class="me-2" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <circle cx="6" cy="6" r="6" fill="#EA7A9A" />
-                                            </svg>On Delivery</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552358</td>
-                                    <td>26 March 2020, 12:42 AM</td>
-                                    <td>David Horison</td>
-                                    <td>981 St. John’s Road London</td>
-                                    <td>$24.17</td>
-                                    <td>
-                                        <span class="text-primary">
-                                            <svg class="me-2" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <circle cx="6" cy="6" r="6" fill="#EA7A9A" />
-                                            </svg>On Delivery</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552311</td>
-                                    <td>26 March 2020, 12:42 AM</td>
-                                    <td>Olivia Shine</td>
-                                    <td>35 Station Road London</td>
-                                    <td>$82.46</td>
-                                    <td>
-                                        <span class="text-primary">
-                                            <svg class="me-2" width="12" height="12" viewBox="0 0 12 12" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <circle cx="6" cy="6" r="6" fill="#EA7A9A" />
-                                            </svg>On Delivery</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552351</td>
-                                    <td>26 March 2020, 12:42 AM</td>
-                                    <td>James WItcwicky</td>
-                                    <td>Corner Street 5th London</td>
-                                    <td>$164.52</td>
-                                    <td>
-                                        <span class="text-success">Delivery</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552349</td>
-                                    <td>26 March 2020, 12:42 AM</td>
-                                    <td>Roberto Carlo</td>
-                                    <td>544 Manor Road London</td>
-                                    <td>$34.41</td>
-                                    <td>
-                                        <span class="text-success">Delivery</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552397</td>
-                                    <td>26 March 2020, 12:42 AM</td>
-                                    <td>Franky Sihotang</td>
-                                    <td>6 The Avenue London</td>
-                                    <td>$45.86</td>
-                                    <td>
-                                        <span class="text-success">Delivery</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="alert alert-dismissible border-0">
-                                    <td>#5552397</td>
-                                    <td>26 March 2020, 12:42 AM</td>
-                                    <td>Franky Sihotang</td>
-                                    <td>6 The Avenue London</td>
-                                    <td>$45.86</td>
-                                    <td>
-                                        <span class="text-success">Delivery</span>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a href="javascript:void(0)" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M11 12C11 12.5523 11.4477 13 12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M18 12C18 12.5523 18.4477 13 19 13C19.5523 13 20 12.5523 20 12C20 11.4477 19.5523 11 19 11C18.4477 11 18 11.4477 18 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                    <path
-                                                        d="M4 12C4 12.5523 4.44772 13 5 13C5.55228 13 6 12.5523 6 12C6 11.4477 5.55228 11 5 11C4.44772 11 4 11.4477 4 12Z"
-                                                        stroke="#3E4954" stroke-width="2" stroke-linecap="round"
-                                                        stroke-linejoin="round" />
-                                                </svg>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="javascript:void(0);"><i
-                                                        class="las la-check-circle text-success me-3 scale5"></i>Accept
-                                                    Order</a>
-                                                <a href="javascript:void(0);" data-bs-dismiss="alert" aria-label="Close"
-                                                    class="dropdown-item"><i
-                                                        class="las la-times-circle text-danger me-3 scale5"></i>Reject
-                                                    Order</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                </tr>
 
+                            <tbody>
+                                @forelse ($orders as $order)
+                                    <tr>
+                                        <td>
+                                            {{ $orders->firstItem() + $loop->index }}
+                                        </td>
+
+                                        <td>
+                                            <strong>
+                                                {{ $order->order_number }}
+                                            </strong>
+                                        </td>
+
+                                        <td>
+                                            {{ $order->created_at->format('d/m/Y H:i') }}
+                                        </td>
+
+                                        <td>
+                                            <strong>
+                                                {{ $order->recipient_name }}
+                                            </strong>
+                                            <br>
+                                            <small class="text-muted">
+                                                {{ $order->phone }}
+                                            </small>
+                                        </td>
+
+                                        <td>
+                                            @foreach ($order->orderItems as $item)
+                                                <div class="mb-1">
+                                                    {{ $item->nama_menu }}
+                                                    <small class="text-muted">
+                                                        ({{ $item->quantity }}x)
+                                                    </small>
+                                                </div>
+                                            @endforeach
+                                        </td>
+
+                                        <td class="text-nowrap">
+                                            Rp{{ number_format((float) $order->total_price, 0, ',', '.') }}
+                                        </td>
+
+                                        {{-- Status pembayaran --}}
+                                        <td>
+                                            @if ($order->payment?->payment_status === 'paid')
+                                                <span class="badge badge-success">
+                                                    Lunas
+                                                </span>
+                                            @elseif ($order->payment?->payment_status === 'pending')
+                                                <span class="badge badge-warning">
+                                                    Menunggu
+                                                </span>
+                                            @elseif ($order->payment?->payment_status === 'unpaid')
+                                                <span class="badge badge-secondary">
+                                                    Belum dibayar
+                                                </span>
+                                            @else
+                                                <span class="badge badge-secondary">
+                                                    {{ $order->payment?->payment_status ?? 'Belum ada pembayaran' }}
+                                                </span>
+                                            @endif
+                                        </td>
+
+                                        {{-- Status pesanan --}}
+                                        <td>
+                                            @if ($order->status === 'pending')
+                                                <span class="badge badge-warning">Menunggu</span>
+
+                                            @elseif ($order->status === 'confirmed')
+                                                <span class="badge badge-success">Dikonfirmasi</span>
+
+                                            @elseif ($order->status === 'processing')
+                                                <span class="badge badge-info">Sedang disiapkan</span>
+
+                                            @elseif ($order->status === 'ready_for_pickup')
+                                                <span class="badge badge-primary">Siap diambil</span>
+
+                                            @elseif ($order->status === 'assigned')
+                                                <span class="badge badge-info">Kurir ditugaskan</span>
+
+                                            @elseif ($order->status === 'picked_up')
+                                                <span class="badge badge-primary">Sudah diambil</span>
+
+                                            @elseif ($order->status === 'on_delivery')
+                                                <span class="badge badge-primary">Dalam pengantaran</span>
+
+                                            @elseif ($order->status === 'completed')
+                                                <span class="badge badge-success">Selesai</span>
+
+                                            @elseif ($order->status === 'delivery_failed')
+                                                <span class="badge badge-danger">Pengantaran bermasalah</span>
+
+                                            @elseif ($order->status === 'cancelled')
+                                                <span class="badge badge-secondary">Dibatalkan</span>
+
+                                            @else
+                                                <span class="badge badge-secondary">
+                                                    {{ ucfirst(str_replace('_', ' ', $order->status)) }}
+                                                </span>
+                                            @endif
+                                        </td>
+
+                                        {{-- Kurir --}}
+                                        <td>
+                                            @if ($order->courier)
+                                                <strong>
+                                                    {{ $order->courier->name }}
+                                                </strong>
+                                            @else
+                                                <span class="text-muted">
+                                                    Belum ditugaskan
+                                                </span>
+                                            @endif
+                                        </td>
+
+                                        {{-- Form penugasan dan pergantian kurir --}}
+                                        <td>
+                                            @if (
+                                                $order->payment?->payment_status === 'paid' &&
+                                                in_array($order->status, ['ready_for_pickup', 'assigned', 'delivery_failed'], true)
+                                            )
+
+                                                @if ($couriers->isEmpty())
+                                                    <small class="text-danger">
+                                                        Belum ada akun kurir yang tersedia.
+                                                    </small>
+                                                @else
+                                                    <form
+                                                        action="{{ route('admin.orders.assign-courier', $order) }}"
+                                                        method="POST"
+                                                        class="js-swal-confirm js-assign-courier"
+                                                        data-order-number="{{ $order->order_number }}"
+                                                        data-current-courier="{{ $order->courier_id }}"
+                                                        novalidate
+                                                    >
+                                                        @csrf
+
+                                                        <select
+                                                            name="courier_id"
+                                                            class="form-control form-control-sm mb-2"
+                                                        >
+                                                            <option value="">Pilih kurir</option>
+
+                                                            @foreach ($couriers as $courier)
+                                                                <option
+                                                                    value="{{ $courier->id }}"
+                                                                    {{ (int) $order->courier_id === (int) $courier->id ? 'selected' : '' }}
+                                                                >
+                                                                    {{ $courier->name }}
+                                                                    {{ (int) $order->courier_id === (int) $courier->id ? '(Saat ini)' : '' }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+
+                                                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                                                            <i class="fa fa-motorcycle me-1"></i>
+
+                                                            @if ($order->status === 'assigned')
+                                                                Ganti Kurir
+                                                            @elseif ($order->status === 'delivery_failed')
+                                                                Tugaskan Ulang
+                                                            @else
+                                                                Tugaskan Kurir
+                                                            @endif
+                                                        </button>
+                                                    </form>
+                                                @endif
+
+                                            @elseif (in_array($order->status, ['picked_up', 'on_delivery'], true))
+                                                <small class="text-info">
+                                                    <i class="fa fa-motorcycle me-1"></i>
+                                                    Sedang ditangani kurir.
+                                                </small>
+
+                                            @elseif ($order->status === 'completed')
+                                                <small class="text-success">
+                                                    <i class="fa fa-check-circle me-1"></i>
+                                                    Pengantaran selesai.
+                                                </small>
+
+                                            @elseif ($order->status === 'cancelled')
+                                                <small class="text-muted">
+                                                    Pesanan dibatalkan.
+                                                </small>
+
+                                            @elseif ($order->payment?->payment_status !== 'paid')
+                                                <small class="text-muted">
+                                                    Menunggu pembayaran berhasil.
+                                                </small>
+
+                                            @elseif ($order->status === 'confirmed')
+                                                <form
+                                                    action="{{ route('admin.orders.start-preparing', $order) }}"
+                                                    method="POST"
+                                                    class="js-swal-confirm"
+                                                    data-title="Mulai Persiapan Pesanan?"
+                                                    data-text="Pesanan {{ $order->order_number }} akan masuk ke tahap persiapan."
+                                                    data-confirm="Ya, Mulai Persiapan"
+                                                    data-icon="question"
+                                                >
+                                                    @csrf
+
+                                                    <button type="submit" class="btn btn-warning btn-sm w-100">
+                                                        <i class="fa fa-utensils me-1"></i>
+                                                        Mulai Persiapan
+                                                    </button>
+                                                </form>
+
+                                            @elseif ($order->status === 'processing')
+                                                <form
+                                                    action="{{ route('admin.orders.ready-for-pickup', $order) }}"
+                                                    method="POST"
+                                                    class="js-swal-confirm"
+                                                    data-title="Pesanan Siap Diambil?"
+                                                    data-text="Pesanan {{ $order->order_number }} akan ditandai siap untuk diambil kurir."
+                                                    data-confirm="Ya, Tandai Siap"
+                                                    data-icon="success"
+                                                >
+                                                    @csrf
+
+                                                    <button type="submit" class="btn btn-success btn-sm w-100">
+                                                        <i class="fa fa-check me-1"></i>
+                                                        Pesanan Siap Diambil
+                                                    </button>
+                                                </form>
+
+                                            @else
+                                                <small class="text-muted">
+                                                    Menunggu proses selanjutnya.
+                                                </small>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="10" class="text-center py-5">
+                                            <i class="fa fa-shopping-bag fa-2x text-muted mb-3"></i>
+                                            <p class="mb-0">
+                                                Belum ada pesanan.
+                                            </p>
+                                        </td>
+                                    </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
+
+                    {{-- Pagination --}}
+                    @if ($orders->hasPages())
+                        <div class="d-flex justify-content-center mt-4">
+                            <div class="orders-pagination">
+                                {{ $orders->onEachSide(1)->links('pagination::bootstrap-5') }}
+                            </div>
+                        </div>
+                    @endif
                 </div>
             </div>
+
         </div>
     </div>
-@endsection
-@push('scripts')
-    <script src="{{ asset('admin/vendor/moment/moment.min.js') }}"></script>
 
-    <!-- Material color picker -->
-    <script
-        src="{{ asset('admin/vendor/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}"></script>
-
-    <!-- Material color picker init -->
-    <script src="{{ asset('admin/js/plugins-init/material-date-picker-init.js') }}"></script>
-
-    <!-- Datatable -->
-    <script src="{{ asset('admin/vendor/datatables/js/jquery.dataTables.min.js') }}"></script>
+    {{-- SweetAlert2 --}}
     <script>
-        (function ($) {
+        document.addEventListener('DOMContentLoaded', function () {
 
-            var table = $('#example5').DataTable({
-                searching: false,
-                paging: true,
-                select: false,
-                //info: false,         
-                lengthChange: false,
-                responsive: true
+            const forms = document.querySelectorAll('.js-swal-confirm');
+
+            forms.forEach(function (form) {
+
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+
+                    // Khusus form penugasan kurir
+                    if (form.classList.contains('js-assign-courier')) {
+
+                        const courierSelect = form.querySelector('[name="courier_id"]');
+                        const courierId = courierSelect.value;
+                        const selectedOption = courierSelect.options[courierSelect.selectedIndex];
+                        const courierName = selectedOption ? selectedOption.text.trim() : '';
+                        const orderNumber = form.dataset.orderNumber;
+                        const currentCourier = form.dataset.currentCourier;
+
+                        if (!courierId) {
+                            Swal.fire({
+                                icon: 'warning',
+                                title: 'Kurir Belum Dipilih',
+                                text: 'Silakan pilih kurir terlebih dahulu.',
+                                confirmButtonText: 'Mengerti'
+                            });
+                            return;
+                        }
+
+                        if (currentCourier && courierId === currentCourier) {
+                            Swal.fire({
+                                icon: 'info',
+                                title: 'Tidak Ada Perubahan',
+                                text: 'Kurir yang dipilih merupakan kurir yang sedang ditugaskan.',
+                                confirmButtonText: 'Mengerti'
+                            });
+                            return;
+                        }
+
+                        const isChangingCourier = Boolean(currentCourier);
+
+                        Swal.fire({
+                            icon: 'question',
+                            title: isChangingCourier
+                                ? 'Ganti Penugasan Kurir?'
+                                : 'Konfirmasi Penugasan',
+                            text:
+                                'Pesanan ' + orderNumber +
+                                ' akan ditugaskan kepada ' + courierName + '.',
+                            showCancelButton: true,
+                            confirmButtonText: isChangingCourier
+                                ? 'Ya, Ganti Kurir'
+                                : 'Ya, Tugaskan',
+                            cancelButtonText: 'Batalkan',
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#6c757d',
+                            reverseButtons: true,
+                            allowOutsideClick: false
+                        }).then(function (result) {
+                            if (result.isConfirmed) {
+                                form.submit();
+                            }
+                        });
+
+                        return;
+                    }
+
+                    // Konfirmasi untuk aksi lainnya
+                    Swal.fire({
+                        icon: form.dataset.icon || 'question',
+                        title: form.dataset.title || 'Konfirmasi Tindakan',
+                        text: form.dataset.text || 'Apakah Anda yakin ingin melanjutkan tindakan ini?',
+                        showCancelButton: true,
+                        confirmButtonText: form.dataset.confirm || 'Ya, Lanjutkan',
+                        cancelButtonText: 'Batalkan',
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#6c757d',
+                        reverseButtons: true,
+                        allowOutsideClick: false
+                    }).then(function (result) {
+                        if (result.isConfirmed) {
+                            form.submit();
+                        }
+                    });
+
+                });
 
             });
-            $('#example tbody').on('click', 'tr', function () {
-                var data = table.row(this).data();
 
-            });
-
-        })(jQuery);
+        });
     </script>
-@endpush
+@endsection

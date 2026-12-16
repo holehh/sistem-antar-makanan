@@ -21,7 +21,7 @@
 <!-- Mobile Specific -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Favicon icon -->
-<link rel="icon" type="image/png" sizes="16x16" href="{{ asset('admin/images/favicon.png') }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ asset('landing/img/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('admin/vendor/chartist/css/chartist.min.css') }}">
 <link href="{{ asset('admin/vendor/bootstrap-select/dist/css/bootstrap-select.min.css') }}" rel="stylesheet">
 <link href="{{ asset('admin/vendor/bootstrap-datepicker-master/css/bootstrap-datepicker.min.css') }}" rel="stylesheet">
@@ -29,5 +29,6 @@
 <link
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&display=swap"
     rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 @stack('styles')
